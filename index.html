@@ -386,7 +386,7 @@
         </div>
 
         <div class="panel" id="p-proyecto">
-          <h3>Proyecto personal: selección asistida por IA</h3>
+          <h3>Proyecto personal: búsqueda de empleo asistida por IA</h3>
           <div class="pb">
             <div class="pizq">
               <div id="g-proyecto"></div>
@@ -394,13 +394,10 @@
               <div class="info" id="i-proyecto"></div>
             </div>
             <div class="pder">
-              <p>Una herramienta que ayuda a recursos humanos a preseleccionar candidatos para cargos técnicos. Es un proceso más humano: los perfiles técnicos son más precisos y las personas que participan no viven la incertidumbre de no saber cómo va su proceso. Lo lidero y planeo, y un equipo técnico lo desarrolla.</p>
-              <div class="avance"><span>Avance</span><b>70%</b></div>
-              <div id="g-avance"></div>
-              <h4>Qué ya funciona</h4>
+              <p>Quien busca empleo invierte horas revisando portales, se pierde vacantes que sí encajan con su perfil y envía la misma hoja de vida a todas.</p>
+              <p>Esta herramienta con IA rastrea vacantes, calcula qué tanto se ajustan al perfil de cada persona y le avisa en tiempo real por Telegram. Cuando una vacante supera el 70% de afinidad, ajusta la hoja de vida a esa oferta y la envía al correo de la persona para que se postule directamente. Está en desarrollo: yo lo lidero y un equipo técnico lo desarrolla.</p>
+              <h4>Mi rol</h4>
               <div class="botonera" id="b-ok"></div>
-              <h4>Qué falta</h4>
-              <div class="botonera" id="b-falta"></div>
               <div class="info" id="i-comp"></div>
             </div>
           </div>
@@ -577,12 +574,11 @@
     'Huellas Naranja es la comunidad de Compensar para familias con mascotas. Compensar cuenta con cerca de 1.000.000 de afiliados, y la comunidad nació para acercar la cultura animal a las familias.':'Huellas Naranja is the Compensar community for families with pets. Compensar has close to 1,000,000 members, and the community was created to bring animal culture closer to families.',
     'Participé en el ciclo completo: ideación, validación con usuarios y escalamiento, hasta entregarla al equipo que hoy la opera.':'I took part in the full cycle: ideation, user validation and scaling, until handing it over to the team that runs it today.',
     'En 2024 la dejé con 300 familias que ya accedían al beneficio y seguían creciendo.':'In 2024 I left it with 300 families already using the benefit and still growing.',
-    'Proyecto personal: selección asistida por IA':'Personal project: AI-assisted selection',
+    'Proyecto personal: búsqueda de empleo asistida por IA':'Personal project: AI-assisted job search',
     'Haz clic en cada paso del proceso.':'Click each step of the process.',
-    'Una herramienta que ayuda a recursos humanos a preseleccionar candidatos para cargos técnicos. Es un proceso más humano: los perfiles técnicos son más precisos y las personas que participan no viven la incertidumbre de no saber cómo va su proceso. Lo lidero y planeo, y un equipo técnico lo desarrolla.':'A tool that helps human resources pre-select candidates for technical roles. It is a more human process: technical profiles are more precise and the people who take part are not left wondering how their process is going. I lead and plan it, and a technical team builds it.',
-    'Avance':'Progress',
-    'Qué ya funciona':'What already works',
-    'Qué falta':'What is missing',
+    'Quien busca empleo invierte horas revisando portales, se pierde vacantes que sí encajan con su perfil y envía la misma hoja de vida a todas.':'Job seekers spend hours going through job boards, miss openings that do fit their profile and send the same resume to all of them.',
+    'Esta herramienta con IA rastrea vacantes, calcula qué tanto se ajustan al perfil de cada persona y le avisa en tiempo real por Telegram. Cuando una vacante supera el 70% de afinidad, ajusta la hoja de vida a esa oferta y la envía al correo de la persona para que se postule directamente. Está en desarrollo: yo lo lidero y un equipo técnico lo desarrolla.':'This AI tool tracks job openings, calculates how well each one fits the person\'s profile and alerts them in real time on Telegram. When an opening is above 70% fit, it tailors the resume to that offer and sends it to the person\'s email so they can apply directly. It is in development: I lead it and a technical team builds it.',
+    'Mi rol':'My role',
     'Los porcentajes comparan el proceso antes y después de cada solución.':'Percentages compare the process before and after each solution.',
     'Tres cargos en Compensar y un camino previo en innovación.':'Three roles at Compensar and a previous path in innovation.',
     'Mayo 2026 a noviembre 2026':'May 2026 to November 2026',
@@ -655,7 +651,7 @@
   function defaultsInfo(){
     $('i-escalados').innerHTML='<p>'+T('Elige una iniciativa para ver qué hace y su métrica.','Pick an initiative to see what it does and its metric.')+'</p>';
     $('i-reduccion').innerHTML='<p>'+T('Selecciona una barra para ver qué proceso manual operativo se eliminó.','Select a bar to see which manual operating process was eliminated.')+'</p>';
-    $('i-comp').innerHTML='<p>'+T('Elige un componente para ver cómo funciona dentro de la herramienta.','Pick a component to see how it works inside the tool.')+'</p>';
+    $('i-comp').innerHTML='<p>'+T('Elige una parte de mi rol para ver el detalle.','Pick a part of my role to see the details.')+'</p>';
   }
 
   /* 1. Del piloto a la escala */
@@ -984,16 +980,15 @@
   /* 10. Proyecto personal */
   function proyecto(){
     var W=520,rowH=56,P=[
-      {n:T('Perfiles y descripción del cargo','Profiles and job description'),b:T('Los perfiles profesionales llegan a recursos humanos por una API y se comparan con la descripción del empleo.','Professional profiles reach human resources through an API and are compared against the job description.')},
-      {n:T('Top 10 con LangChain y embeddings','Top 10 with LangChain and embeddings'),b:T('LangChain y los embeddings ordenan los perfiles según qué tan cerca están de lo que pide el cargo y seleccionan el top 10.','LangChain and the embeddings rank the profiles by how close they are to what the role asks for and select the top 10.')},
-      {n:T('RR.HH. lee y valida el top 10','HR reads and validates the top 10'),b:T('Recursos humanos lee los perfiles y valida el top 10. La herramienta apoya, y quien decide siempre es recursos humanos.','Human resources reads the profiles and validates the top 10. The tool supports, and human resources always decides.')},
-      {n:T('Correos a los candidatos','Emails to candidates'),b:T('LangChain envía el correo a cada candidato: agradecimiento para quienes no pasaron y la buena noticia para quienes siguen.','LangChain sends each candidate an email: a thank-you for those who did not pass and the good news for those who continue.')},
-      {n:T('Guion de preguntas técnicas','Technical question script'),b:T('A quienes pasan se les genera un guion de preguntas técnicas, enfocado en lo que le falta a su perfil para ser ideal para el cargo.','For those who pass, a script of technical questions is generated, focused on what their profile still lacks to be ideal for the role.')},
-      {n:T('RR.HH. aplica las pruebas psicotécnicas','HR runs the psychotechnical tests'),b:T('Recursos humanos aplica las pruebas psicotécnicas correspondientes y se concentra en las fortalezas de cada candidato.','Human resources runs the corresponding psychotechnical tests and focuses on each candidate\'s strengths.')},
-      {n:T('Top 3 - envío de mensajes','Top 3 - sending messages'),b:T('Al seleccionar los 3 mejores perfiles, el resto recibe un mensaje automático. Nadie queda sin saber cómo va el proceso.','When the 3 best profiles are selected, the rest receive an automatic message. Nobody is left wondering how the process is going.')}
+      {n:T('Rastreo de vacantes','Job tracking'),b:T('La herramienta revisa los portales de empleo y recoge las vacantes nuevas, para que la persona no tenga que pasar horas buscándolas.','The tool goes through job boards and collects new openings, so the person does not have to spend hours looking for them.')},
+      {n:T('Cálculo de afinidad con el perfil','Profile fit score'),b:T('Para cada vacante calcula qué tanto se ajusta al perfil de la persona.','For each opening it calculates how well it fits the person\'s profile.')},
+      {n:T('Alerta en tiempo real por Telegram','Real-time Telegram alert'),b:T('La persona recibe el aviso por Telegram apenas aparece una vacante que encaja, y no se pierde las que sí son para ella.','The person gets a Telegram alert as soon as a matching opening appears, so they do not miss the ones that fit.')},
+      {n:T('Hoja de vida ajustada (+70%)','Tailored resume (70%+)'),b:T('Cuando la vacante supera el 70% de afinidad, el modelo ajusta la hoja de vida a esa oferta. Ya no se envía la misma a todas.','When the opening is above 70% fit, the model tailors the resume to that offer. The same resume is no longer sent to every job.')},
+      {n:T('Envío al correo','Sent by email'),b:T('La hoja de vida ajustada llega al correo de la persona.','The tailored resume arrives in the person\'s email.')},
+      {n:T('Postulación directa','Direct application'),b:T('Con la hoja de vida lista, la persona se postula directamente en la plataforma de la vacante.','With the resume ready, the person applies directly on the job\'s platform.')}
     ];
     var H=P.length*rowH+8;
-    var svg=svgBase('#g-proyecto',W,H,T('Proceso de selección asistida por IA en siete pasos','AI-assisted selection process in seven steps'));
+    var svg=svgBase('#g-proyecto',W,H,T('Proceso de búsqueda de empleo asistida por IA en seis pasos','AI-assisted job search process in six steps'));
     svg.append('line').attr('x1',24).attr('x2',24).attr('y1',28).attr('y2',H-36).attr('stroke','#3a3a3a').attr('stroke-width',2);
     P.forEach(function(p,i){
       var y=i*rowH+4;
@@ -1006,45 +1001,34 @@
       var fn=function(){ svg.selectAll('rect').attr('stroke','#3a3a3a').attr('fill','#101010'); r.attr('stroke',ORO).attr('fill','#1b1708'); info('i-proyecto',T('Paso ','Step ')+(i+1)+': '+p.n,p.b); };
       g.on('click',fn).on('keydown',function(e){if(e.key==='Enter'||e.key===' '){fn();}});
     });
-    info('i-proyecto',T('Proceso en siete pasos','Process in seven steps'),T('Haz clic en un paso para ver qué pasa en cada uno.','Click a step to see what happens in each one.'));
-    var s2=svgBase('#g-avance',460,22,T('Avance del proyecto: 70%','Project progress: 70%'));
-    s2.append('rect').attr('x',0).attr('y',6).attr('width',460).attr('height',10).attr('rx',5).attr('fill','#2a2a2a');
-    s2.append('rect').attr('x',0).attr('y',6).attr('height',10).attr('rx',5).attr('fill',ORO).attr('width',0).transition().duration(dur).attr('width',460*0.7);
-    componentes();
+    info('i-proyecto',T('Proceso en seis pasos','Process in six steps'),T('Haz clic en un paso para ver qué pasa en cada uno.','Click a step to see what happens in each one.'));
+    rol();
   }
 
-  /* Componentes de la herramienta */
-  function componentes(){
-    var ok=$('b-ok'), falta=$('b-falta'); ok.innerHTML=''; falta.innerHTML='';
+  /* Mi rol en el proyecto */
+  function rol(){
+    var ok=$('b-ok'); ok.innerHTML='';
     var K=[
-      {n:T('LangChain (orquestador)','LangChain (orchestrator)'),t:T('Cómo funciona LangChain en este modelo','How LangChain works in this model'),
-       b:T('LangChain es el orquestador: un solo flujo que coordina todos los pasos. Recibe la descripción del cargo y los perfiles, llama a los embeddings para ordenarlos, entrega el top 10 a recursos humanos y, una vez validado, genera el guion de preguntas técnicas y envía los correos. Es el mismo orquestador de principio a fin.','LangChain is the orchestrator: a single flow that coordinates every step. It receives the job description and the profiles, calls the embeddings to rank them, hands the top 10 to human resources and, once validated, generates the technical question script and sends the emails. It is the same orchestrator from start to finish.')},
-      {n:'Embeddings',t:T('Cómo funcionan los embeddings','How embeddings work'),
-       b:T('Un embedding convierte un texto en una lista de números que captura su significado. Se hace con la descripción del cargo y con cada perfil. Los textos con significado parecido quedan cerca en ese espacio numérico, así que se mide qué tan cerca está cada perfil de lo que pide el cargo y se ordenan de más a menos cercano. Los 10 primeros son el top 10. Así se compara por significado y no solo por palabras exactas.','An embedding turns a text into a list of numbers that captures its meaning. It is done for the job description and for each profile. Texts with similar meaning end up close together in that numeric space, so the tool measures how close each profile is to what the role asks for and ranks them from closest to farthest. The first 10 form the top 10. This compares by meaning and not only by exact words.')},
-      {n:T('Base de datos','Database'),t:T('Base de datos','Database'),
-       b:T('Guarda los perfiles y los datos del proceso. Funciona con Excel, TXT, MongoDB o SQL según lo que use cada empresa, y la herramienta se adapta a cualquiera de ellos.','It stores the profiles and the process data. It works with Excel, TXT, MongoDB or SQL depending on what each company uses, and the tool adapts to any of them.')},
-      {n:T('Envío de correos','Email sending'),t:T('Envío de correos con un mismo orquestador','Email sending with the same orchestrator'),
-       b:T('El mismo orquestador envía todos los correos: agradecimiento para quienes no pasaron y la buena noticia, junto con el guion de preguntas técnicas, para quienes siguen. Cuando se eligen los 3 mejores, el resto recibe un mensaje automático. Todos los mensajes salen del mismo flujo.','The same orchestrator sends all the emails: a thank-you for those who did not pass and the good news, together with the technical question script, for those who continue. When the 3 best are chosen, the rest receive an automatic message. Every message comes out of the same flow.')}
+      {n:T('Entender la necesidad','Understanding the need'),b:T('Mapeé la necesidad de las personas en búsqueda activa de empleo para entender qué les hacía falta en el proceso.','I mapped the needs of active job seekers to understand what was missing for them in the process.')},
+      {n:T('Co-creación','Co-creation'),b:T('Co-creé la solución con el equipo técnico que la desarrolla.','I co-created the solution with the technical team that builds it.')},
+      {n:T('Métricas de validación','Validation metrics'),b:T('Definí las métricas para validar si la herramienta genera valor.','I defined the metrics to validate whether the tool creates value.')},
+      {n:T('Pruebas con usuarios','User testing'),b:T('Lidero las pruebas con usuarios para identificar mejoras y definir las iteraciones, con el foco en un producto de alto valor.','I lead user testing to identify improvements and define the iterations, focused on building a high-value product.')}
     ];
-    var pend={n:T('API para retomar el proceso','API to resume the process'),t:T('Lo que falta: la API','What is missing: the API'),
-       b:T('Falta la estructura de la API para que, cuando el proceso continúe otros días, se abra la base de datos y se retome la interacción con los candidatos donde se quedó.','The API structure is still missing so that, when the process continues on later days, the database is reopened and the interaction with candidates resumes where it left off.')};
-    function mk(cont,it,cls){
-      var bt=document.createElement('button'); bt.type='button'; bt.textContent=it.n; bt.setAttribute('aria-pressed','false'); if(cls)bt.className=cls;
+    K.forEach(function(it){
+      var bt=document.createElement('button'); bt.type='button'; bt.textContent=it.n; bt.setAttribute('aria-pressed','false');
       bt.onclick=function(){
         Array.prototype.forEach.call(ok.children,function(x){x.setAttribute('aria-pressed','false');});
-        Array.prototype.forEach.call(falta.children,function(x){x.setAttribute('aria-pressed','false');});
-        bt.setAttribute('aria-pressed','true'); info('i-comp',it.t,it.b);
+        bt.setAttribute('aria-pressed','true'); info('i-comp',it.n,it.b);
       };
-      cont.appendChild(bt);
-    }
-    K.forEach(function(k){mk(ok,k);}); mk(falta,pend,'pend');
+      ok.appendChild(bt);
+    });
   }
 
   var fns={'g-embudo':embudo,'g-cobertura':auditoria,'g-reduccion':reduccion,'g-estados':estados,'g-analitica':analitica,'g-aceptacion':aceptacion,'g-canales':canales,'g-cultura':cultura,'g-huellas':huellas,'g-proyecto':proyecto};
   var hechos={};
   function pintar(id){ if(hechos[id])return; hechos[id]=1; fns[id](); }
   function limpiarTodo(){
-    ['g-embudo','g-cobertura','g-reduccion','g-estados','g-analitica','g-aceptacion','g-canales','g-cultura','g-huellas','g-proyecto','g-avance','b-escalados','b-cultura','b-ok','b-falta','i-embudo','i-canales','i-cultura','i-huellas','i-proyecto'].forEach(function(id){var e=$(id); if(e)e.innerHTML='';});
+    ['g-embudo','g-cobertura','g-reduccion','g-estados','g-analitica','g-aceptacion','g-canales','g-cultura','g-huellas','g-proyecto','b-escalados','b-cultura','b-ok','i-embudo','i-canales','i-cultura','i-huellas','i-proyecto'].forEach(function(id){var e=$(id); if(e)e.innerHTML='';});
   }
   function cambiarIdioma(){
     EN=!EN;
